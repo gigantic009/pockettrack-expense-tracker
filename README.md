@@ -164,3 +164,8 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting guidance.
 ## License
 
 No open-source license has been added. Until one is selected, no explicit permission for reuse, modification, or redistribution is granted.
+
+
+## Privacy controls
+
+Authenticated users can export their account profile, categories and transaction data as JSON using `GET /api/privacy/export` (the response is marked `no-store`). Account deletion is available through `DELETE /api/privacy/account` and requires the signed-in user's current password plus matching account email; the database schema cascades deletion to transactions and categories. These are API controls and are not yet exposed as a dashboard settings UI. Backups and hosting-level retention must be managed separately. Review the [privacy and trust checklist](./docs/TRUST-PRIVACY-ACCESSIBILITY-CHECKLIST.md) before public production use.
