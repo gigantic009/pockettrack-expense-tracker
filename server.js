@@ -680,6 +680,37 @@ app.delete("/api/privacy/account", auth, (req, res) => {
   return res.json({ ok: true, message: "Account and associated transaction/category records deleted." });
 });
 
+
+/**
+ * Advance a recurring transaction date without drifting monthly rules.
+ * anchorDay is the original preferred day (e.g. 31), clamped to the target
+ * month's final day; the next month is recalculated from that anchor.
+ */
+function advanceDate(dateString, frequency, anchorDay) {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(dateString));
+  if (!match) throw new TypeError("Expected a YYYY-MM-DD date.");
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const current = new Date(Date.UTC(year, month - 1, day));
+  if (current.getUTCFullYear() !== year || current.getUTCMonth() !== month - 1 || current.getUTCDate() !== day) {
+    throw new RangeError("Invalid calendar date.");
+  }
+  if (frequency === "weekly") {
+    current.setUTCDate(current.getUTCDate() + 7);
+  } else if (frequency === "monthly") {
+    const preferred = Number.isInteger(anchorDay) && anchorDay >= 1 && anchorDay <= 31 ? anchorDay : day;
+    const targetMonth = current.getUTCMonth() + 1;
+    const targetYear = current.getUTCFullYear() + Math.floor(targetMonth / 12);
+    const normalizedMonth = targetMonth % 12;
+    const lastDay = new Date(Date.UTC(targetYear, normalizedMonth + 1, 0)).getUTCDate();
+    current.setUTCFullYear(targetYear, normalizedMonth, Math.min(preferred, lastDay));
+  } else {
+    throw new TypeError("Frequency must be weekly or monthly.");
+  }
+  return current.toISOString().slice(0, 10);
+}
+
 // FRONTEND
 app.get("*", (req, res) => {
   res.sendFile(
@@ -696,4 +727,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, db };
+module.exports = { app, db, advanceDate };
