@@ -635,6 +635,51 @@ app.get("/api/summary", auth, (req, res) => {
   });
 });
 
+
+// PRIVACY: authenticated account data export. Never include password hashes or session tokens.
+app.get("/api/privacy/export", auth, (req, res) => {
+  const transactions = db.prepare(
+    "SELECT description, amount, type, category, transaction_date AS date, created_at FROM transactions WHERE user_id = ? ORDER BY transaction_date, id"
+  ).all(req.user.id);
+  const categories = db.prepare(
+    "SELECT name, type FROM categories WHERE user_id = ? ORDER BY type, name"
+  ).all(req.user.id);
+  res.set("Cache-Control", "no-store, private");
+  res.set("Content-Disposition", 'attachment; filename="pockettrack-data-export.json"');
+  res.json({
+    exportedAt: new Date().toISOString(),
+    account: { name: req.user.name, email: req.user.email },
+    categories,
+    transactions
+  });
+});
+
+// PRIVACY: delete an account and its financial records after password re-authentication.
+// The schema's ON DELETE CASCADE removes linked transactions and categories in one operation.
+app.delete("/api/privacy/account", auth, (req, res) => {
+  const confirmation = String(req.body.confirmEmail || "").trim().toLowerCase();
+  const password = String(req.body.password || "");
+  const user = db.prepare("SELECT email, password_hash FROM users WHERE id = ?").get(req.user.id);
+
+  if (!user || confirmation !== user.email.toLowerCase() || !bcrypt.compareSync(password, user.password_hash)) {
+    return res.status(403).json({ error: "Account deletion requires your matching email and current password." });
+  }
+
+  const removeAccount = db.transaction(() => {
+    db.prepare("DELETE FROM users WHERE id = ?").run(req.user.id);
+  });
+  removeAccount();
+
+  res.clearCookie("pt_session", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/"
+  });
+  res.set("Cache-Control", "no-store");
+  return res.json({ ok: true, message: "Account and associated transaction/category records deleted." });
+});
+
 // FRONTEND
 app.get("*", (req, res) => {
   res.sendFile(
