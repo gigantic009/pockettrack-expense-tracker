@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: pockettrack-ai
+    runtime: node
+    plan: starter
+    region: singapore
+    repo: https://github.com/gigantic009/pockettrack-expense-tracker
+    branch: modernize/pockettrack-product-experience
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: POCKETTRACK_DB_PATH
+        value: /var/data/pockettrack.sqlite
+    disk:
+      name: pockettrack-data
+      mountPath: /var/data
+      sizeGB: 1

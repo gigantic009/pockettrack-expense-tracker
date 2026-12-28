@@ -101,3 +101,43 @@
 .fill.width-99{width:99%}.bar.height-99{height:99%}
 .fill.width-100{width:100%}.bar.height-100{height:100%}
 .legend-income{background:#8bd5b4}.legend-expense{background:#7189e8}
+
+/* Modern product layer — additive overrides; preserves existing component contracts. */
+:root{color-scheme:light;--bg:#f5f7fb;--ink:#111c2e;--muted:#718096;--line:#e7ebf2;--green:#087f5b;--red:#c2414b;--blue:#4f66d8;--shadow:0 18px 50px rgba(15,29,52,.055);--radius:22px}
+body{background:radial-gradient(ellipse at 4% -8%,rgba(102,132,255,.12),transparent 34%),radial-gradient(ellipse at 100% 0%,rgba(31,171,123,.08),transparent 27%),var(--bg);letter-spacing:-.012em}
+.app{max-width:1360px;padding-top:32px}
+.top{padding:12px 16px;background:rgba(255,255,255,.76);border:1px solid rgba(226,232,240,.8);border-radius:18px;backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(20,35,60,.035)}
+.logo{border-radius:14px;background:linear-gradient(145deg,#d9f8e9,#c5f0dc);box-shadow:inset 0 0 0 1px rgba(8,127,91,.08)}
+.brand h1{font-size:21px;letter-spacing:-.055em}
+.heading{margin:30px 0 22px}
+.heading h2{font-size:clamp(27px,3vw,34px);font-weight:780;letter-spacing:-.06em}
+.heading p{font-size:14px}
+.cards{gap:14px}
+.stat,.panel,.transactions{border-color:rgba(224,230,239,.88);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.stat:hover,.panel:hover{border-color:#d8e0ef;box-shadow:0 20px 54px rgba(15,29,52,.075)}
+.stat{padding:22px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;top:-42px;background:linear-gradient(135deg,rgba(79,102,216,.08),rgba(8,127,91,.07))}
+.stat small{font-size:12px;font-weight:600;letter-spacing:.015em}
+.stat strong{font-size:clamp(23px,2.5vw,32px);font-weight:790;letter-spacing:-.06em}
+.grid{gap:18px}
+.panel h3,.transactions h3{font-size:17px;font-weight:750;letter-spacing:-.035em}
+.sub{font-size:12px;line-height:1.6}
+.primary{background:linear-gradient(135deg,#152943,#243f60);border:1px solid rgba(15,35,61,.12);border-radius:13px;box-shadow:0 7px 16px rgba(21,41,67,.15);transition:transform .16s,box-shadow .16s}
+.primary:hover:not(:disabled){box-shadow:0 10px 22px rgba(21,41,67,.2)}
+.outline,.month,.toolbar select{border-radius:12px;border-color:#e2e8f0}
+input,select{accent-color:#315cba}
+.field input:focus,.field select:focus,.toolbar input:focus,.toolbar select:focus{outline:none;border-color:#8da6e8;box-shadow:0 0 0 4px rgba(79,102,216,.11)}
+.chart{height:205px;border-color:#e9edf4}
+.bar{border-radius:7px 7px 3px 3px}
+.transactions{padding:22px}
+th{font-size:10px;letter-spacing:.1em;padding:14px 10px}
+td{padding:15px 10px;font-size:13px}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#f8faff}
+.pill{font-size:11px;font-weight:700;padding:5px 10px}
+.modalbg{background:rgba(12,22,39,.58);backdrop-filter:blur(8px)}
+.modal{border:1px solid rgba(255,255,255,.65);border-radius:24px;box-shadow:0 28px 90px rgba(5,15,30,.25)}
+.auth-card{border-radius:26px;box-shadow:0 28px 90px rgba(15,29,52,.1)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(79,102,216,.35);outline-offset:3px}
+@media(max-width:800px){.top{padding:10px 12px}.heading{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
