@@ -982,6 +982,16 @@ app.post("/api/recurring-rules/:id/run", auth, (req, res) => {
   res.json(result);
 });
 
+// Lightweight health endpoint for deployment platform probes.
+app.get("/health", (req, res) => {
+  try {
+    db.prepare("SELECT 1").get();
+    res.json({ status: "healthy" });
+  } catch {
+    res.status(503).json({ status: "unhealthy" });
+  }
+});
+
 // FRONTEND
 app.get("*", (req, res) => {
   res.sendFile(
